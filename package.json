@@ -1,0 +1,9 @@
+{
+  "name": "aether-ia-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat web con Gemini y conversaciones privadas sincronizadas en Supabase",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  }
+}

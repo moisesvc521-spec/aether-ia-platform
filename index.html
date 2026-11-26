@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="Aether es un espacio tranquilo para explorar ideas con inteligencia artificial."
+    />
+    <title>Aether — Se tu mismo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/><path d="m19 14 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.7-.9L4 20l1.4-4.1a7.5 7.5 0 1 1 14.6-4.4Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2.9-1.2 2.1-1.5-.6a8 8 0 0 1-1.7 1l-.3 1.6h-2.4l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.6-1.2-2.1 1.2-.9A8 8 0 0 1 8 13.2l-1.6-.3v-2.4l1.6-.3a8 8 0 0 1 1-1.7l-.6-1.5 2.1-1.2.9 1.2a8 8 0 0 1 2-.1l.3-1.6h2.4l.3 1.6a8 8 0 0 1 1.7 1l1.5-.6 1.2 2.1-1.2.9a8 8 0 0 1 .1 2l1.6.3v2.4l-1.6.3a8 8 0 0 1-.3 1.7Z" transform="translate(-1 -1) scale(.96)"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20.5 11.5-8.8 8.8a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 17-5-5 5-5m8 0 5 5-5 5m-3-12-2 14"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <div class="sidebar-top">
+          <a class="brand" href="#" aria-label="Inicio de Aether">
+            <span class="brand-mark"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <span class="brand-name">aether</span>
+          </a>
+          <button class="icon-button mobile-close" id="close-sidebar" aria-label="Cerrar navegación">
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <button class="new-chat-button" id="new-chat">
+          <svg class="icon"><use href="#i-plus"/></svg>          <span>Nuevo chat</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <div class="nav-links">
+          <button class="nav-link" id="search-conversations">
+            <svg class="icon"><use href="#i-search"/></svg><span>Buscar chats</span>
+            <kbd>⌘ /</kbd>
+          </button>
+          <button class="nav-link active" id="chats-link">
+            <svg class="icon"><use href="#i-message"/></svg><span>Conversaciones</span>
+          </button>
+        </div>
+
+        <div class="history-section">
+          <div class="section-heading">
+            <span>Recientes</span>
+            <button class="text-button" id="clear-search" hidden>Limpiar</button>
+          </div>
+          <input class="history-search" id="history-search" type="search" placeholder="Filtrar conversaciones" aria-label="Filtrar conversaciones" hidden />
+          <div class="conversation-list" id="conversation-list" aria-live="polite"></div>
+          <p class="empty-history" id="empty-history">Aquí aparecerán tus conversaciones.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="nav-link" id="settings-button">
+            <svg class="icon"><use href="#i-settings"/></svg><span>Ajustes</span>
+          </button>
+          <button class="profile-button" id="account-button">
+            <span class="avatar">A</span>
+            <span class="profile-copy"><strong id="profile-name">Cuenta de invitado</strong><small id="profile-description">Inicia sesión para sincronizar</small></span>
+            <svg class="icon"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+      </aside>
+      <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Cerrar navegación"></button>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-leading">
+            <button class="icon-button menu-button" id="open-sidebar" aria-label="Abrir navegación">
+              <svg class="icon"><use href="#i-menu"/></svg>
+            </button>
+            <span class="workspace-label">Espacio personal</span>
+            <span class="demo-badge" id="service-badge"><span class="status-dot"></span><span class="status-text" id="service-status">Conectando servicios…</span></span>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button theme-button" id="theme-toggle" aria-label="Activar tema oscuro" title="Cambiar tema">
+              <svg class="icon"><use href="#i-sun"/></svg>
+            </button>
+            <button class="topbar-account" id="topbar-account"><span class="avatar avatar-small">A</span><span id="account-action">Iniciar sesión</span></button>
+          </div>
+        </header>
+
+        <section class="chat-area" aria-label="Chat">
+          <div class="welcome-view" id="welcome-view">
+            <div class="welcome-orb"><span><svg class="icon"><use href="#i-spark"/></svg></span></div>
+            <p class="eyebrow">UN ESPACIO PARA PENSAR</p>
+            <h1>Las buenas ideas<br class="mobile-break" /> empiezan con una <span>charla.</span></h1>
+            <p class="welcome-subtitle">¿Qué tienes en mente hoy?</p>
+            <div class="suggestion-grid">
+              <button class="suggestion-card" data-prompt="Ayúdame a planificar una semana equilibrada y enfocada.">
+                <span class="suggestion-icon lavender"><svg class="icon"><use href="#i-sun"/></svg></span>
+                <span><strong>Encuentra tu enfoque</strong><small>Planifica una semana equilibrada</small></span>
+                <svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="suggestion-card" data-prompt="Explícame de forma sencilla una idea fascinante.">
+                <span class="suggestion-icon peach"><svg class="icon"><use href="#i-spark"/></svg></span>
+                <span><strong>Aprende algo nuevo</strong><small>Explora una idea, explicada fácilmente</small></span>
+                <svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="suggestion-card" data-prompt="Ayúdame a pensar ideas creativas para un proyecto.">
+                <span class="suggestion-icon mint"><svg class="icon"><use href="#i-message"/></svg></span>
+                <span><strong>Despierta tu creatividad</strong><small>Convierte una hoja en blanco en un comienzo</small></span>
+                <svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="suggestion-card" data-prompt="Muéstrame un pequeño ejemplo útil en JavaScript.">
+                <span class="suggestion-icon blue"><svg class="icon"><use href="#i-code"/></svg></span>
+                <span><strong>Crea algo</strong><small>Haz realidad una idea, paso a paso</small></span>
+                <svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="message-list" id="message-list" aria-live="polite" hidden></div>
+        </section>
+
+        <footer class="composer-area">
+          <div class="composer-wrap">
+            <div class="attachments" id="attachments" hidden></div>
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="prompt">Escribe a Aether</label>
+              <textarea id="prompt" rows="1" placeholder="Pregunta lo que quieras, explora una idea…" maxlength="12000"></textarea>
+              <div class="composer-toolbar">
+                <div class="composer-tools">
+                  <button type="button" class="tool-button" id="attach-button" aria-label="Adjuntar archivos" title="Adjuntar archivos">
+                    <svg class="icon"><use href="#i-paperclip"/></svg><span>Adjuntar</span>
+                  </button>
+                  <input id="file-input" type="file" multiple hidden />
+                  <span class="composer-divider"></span>
+                  <span class="privacy-note"><span class="privacy-dot" id="storage-dot"></span><span id="storage-status">Inicia sesión para guardar en la nube</span></span>
+                </div>
+                <button class="send-button" id="send-button" type="submit" aria-label="Enviar mensaje" disabled>
+                  <svg class="icon"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </form>
+            <p class="composer-disclaimer">Gemini gratuito puede usar tus mensajes para mejorar sus servicios; la IA puede equivocarse. No compartas datos sensibles.</p>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="modal" id="account-modal" aria-labelledby="modal-title">
+      <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Cerrar diálogo"><svg class="icon"><use href="#i-close"/></svg></button></form>
+      <div class="modal-mark"><svg class="icon"><use href="#i-spark"/></svg></div>
+      <p class="eyebrow">TU ESPACIO, A TU RITMO</p>
+      <h2 id="modal-title">Tu cuenta de Aether</h2>
+      <p class="modal-copy" id="auth-description">Inicia sesión con la cuenta maestra autorizada para acceder a Aether.</p>
+      <form class="auth-form" id="auth-form">
+        <label for="auth-email">Correo electrónico</label>
+        <input id="auth-email" type="email" autocomplete="email" maxlength="254" required />
+        <label for="auth-password">Contraseña</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required />
+        <button class="primary-button" id="login-submit" type="submit">Iniciar sesión</button>
+      </form>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+      <button class="secondary-button signout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
+      <p class="modal-footnote" id="auth-footnote">Solo la cuenta maestra puede iniciar sesión. La sesión es temporal y se pierde al recargar.</p>
+    </dialog>
+
+    <dialog class="modal settings-modal" id="settings-modal" aria-labelledby="settings-title">
+      <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Cerrar ajustes"><svg class="icon"><use href="#i-close"/></svg></button></form>
+      <div class="modal-mark"><svg class="icon"><use href="#i-settings"/></svg></div>
+      <p class="eyebrow">PERSONALÍZALO</p>
+      <h2 id="settings-title">Ajustes de Aether</h2>
+      <div class="setting-row"><span><strong>Apariencia</strong><small>Elige un tema claro u oscuro</small></span><button class="setting-action" id="settings-theme">Cambiar tema</button></div>
+      <div class="setting-row"><span><strong>Datos de conversaciones</strong><small>Se guardan en Supabase, no en el almacenamiento del navegador</small></span><button class="setting-action danger" id="delete-conversations">Borrar todo</button></div>
+      <p class="modal-footnote">En el nivel gratuito, Google puede usar mensajes y respuestas para mejorar sus productos y permitir revisión humana. No envíes datos sensibles, personales o confidenciales.</p>
+    </dialog>
+  </body>
+</html>
